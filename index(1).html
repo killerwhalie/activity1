@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity 1: Synonyms and Related Terms</title>
+<style>
+:root{--ink:#1c2430;--muted:#55606e;--bg:#fff;--panel:#f4f6fa;--line:#c9d1dd;--navy:#002a5c;
+--c1:#7b4b66;--c1b:#f6e9f0;--c2:#7b4b66;--c2b:#efd7d2;--c3:#7b4b66;--c3b:#fdd8e9;--c4:#6b7280;--c4b:#eef0f3;
+--ok:#14632f;--okb:#e6f5ea;--bad:#9a1c1c;--badb:#fdeaea}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:1.4rem;margin:0 0 4px;color:var(--navy)}
+h2{font-size:1.05rem;margin:0 0 6px;color:var(--navy)}
+p{margin:0 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.question{font-size:1.2rem;font-weight:600;line-height:1.9}
+.k{padding:2px 8px;border-radius:6px;border-bottom:3px solid}
+.k1{background:var(--c1b);border-color:var(--c1)}.k2{background:var(--c2b);border-color:var(--c2)}.k3{background:var(--c3b);border-color:var(--c3)}
+.how{margin:0;padding-left:20px}.how li{margin-bottom:3px}
+#bank{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
+.chip{font:inherit;min-height:44px;padding:8px 14px;border:2px solid var(--navy);background:#fff;color:var(--ink);border-radius:999px;cursor:grab;touch-action:manipulation}
+.chip:hover{background:#eef3fb}
+.chip.sel{background:var(--navy);color:#fff}
+.chip.dragging{opacity:.4}
+.chip.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+.zone{border:2px dashed var(--line);border-radius:10px;padding:10px;background:#fff;min-height:170px;cursor:pointer}
+.zone:focus-visible,.chip:focus-visible,button.btn:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.zone .role{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0}
+.zone .name{font-weight:700;font-size:1.05rem;margin:0 0 8px}
+.z1{border-color:var(--c1);background:var(--c1b)}.z1 .name{color:var(--c1)}
+.z2{border-color:var(--c2);background:var(--c2b)}.z2 .name{color:var(--c2)}
+.z3{border-color:var(--c3);background:var(--c3b)}.z3 .name{color:var(--c3)}
+.z4{border-color:var(--c4)}.z4 .name{color:var(--c4)}
+.zone.over{background:#fffbe6;border-style:solid}
+.zone.armed{box-shadow:0 0 0 3px #7b4b66}
+.placed{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--ok);color:var(--ok);font-size:.92rem}
+#fb{border-left:6px solid var(--line);min-height:84px}
+#fb.good{border-color:var(--ok);background:var(--okb)}
+#fb.bad{border-color:var(--bad);background:var(--badb)}
+#fb .head{font-weight:700;margin-bottom:4px}
+#fb.good .head{color:var(--ok)}#fb.bad .head{color:var(--bad)}
+.bar{height:10px;background:#dfe5ee;border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.bar div{height:100%;background:var(--ok);width:0;transition:width .3s}
+.stat{font-size:.9rem;color:var(--muted)}
+pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;font:.92rem/1.6 Consolas,Menlo,monospace}
+button.btn{font:inherit;padding:10px 18px;border-radius:8px;border:2px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;min-height:44px}
+button.btn.alt{background:#fff;color:var(--navy)}
+.hidden{display:none}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){.chip.shake{animation:none}.bar div{transition:none}}
+.fb{border-left:6px solid var(--line);background:#fff;border-radius:6px;padding:8px 12px;margin-top:8px}
+.fb.good{border-color:var(--ok);background:var(--okb)}
+.fb.bad{border-color:var(--bad);background:var(--badb)}
+.fb .head{font-weight:700;margin-bottom:4px}
+.fb ul{list-style:none;margin:0;padding:0}
+.fb li{padding:3px 0 3px 26px;position:relative}
+.fb li::before{position:absolute;left:0;font-weight:700}
+.fb li.ok::before{content:"\2713";color:var(--ok)}
+.fb li.bad::before{content:"\2717";color:var(--bad)}
+.fb li.note::before{content:"i";color:var(--note);font-style:italic}
+:root{--note:#5a4a00}
+.bank2{display:flex;flex-wrap:wrap;gap:8px;min-height:48px}
+.chip.concept{font-weight:700;border-color:var(--edge);background:var(--c1b)}
+.chip.concept.sel{background:var(--navy);color:#fff}
+.line2{border:2px solid var(--edge);border-radius:10px;padding:10px 12px;background:var(--c2b)}
+.line2 .role{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--edge);margin:0 0 6px}
+.slots{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.slot{flex:1 1 170px;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 10px;border:2px dashed var(--edge);border-radius:8px;background:#fff;cursor:pointer;color:var(--muted);font-size:.95rem}
+.slot.k{border-style:solid}
+.slot.full{border-style:solid;color:var(--ink);font-weight:600;background:#fff}
+.slot.over{background:#fffbe6}
+.slot:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.op{font-weight:700;color:var(--edge)}
+.androw{text-align:center;margin:8px 0}
+.and{display:inline-block;font-weight:700;color:var(--edge);background:#fff;border:2px solid var(--edge);border-radius:999px;padding:3px 16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.full2{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;line-height:1.9}
+.seg{padding:2px 6px;border-radius:5px;border:1px solid var(--edge)}
+.sg1{background:var(--c1b)}.sg2{background:var(--c2b)}.sg3{background:var(--c3b)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Building a Search: Synonyms and Related Terms</h1>
+<p class="stat">ISP100 · Module 2 · Activity 1 of 2</p>
+
+<section class="card" aria-labelledby="qh">
+  <h2 id="qh">Your example research question</h2>
+  <p class="question">What <span class="k k1">rhetorical moves<sup>1</sup></span> are used in <span class="k k2">recipe blog posts<sup>2</sup></span> written by <span class="k k3">home cooks<sup>3</sup></span>?</p>
+  <p>Library databases match the <em>words</em> you type, not the ideas behind them. Authors describe the same idea in different ways, so a good search includes several terms for each key concept. In this activity you will sort related terms, then use them to build a search string.</p>
+</section>
+
+<section class="card" aria-labelledby="ih">
+  <h2 id="ih">Part 1: Sort the terms</h2>
+  <ol class="how">
+    <li>Each term in the bank is a possible search term. Decide which concept it relates to, or whether it is <strong>not a good fit</strong> for this question.</li>
+    <li><strong>Drag</strong> a term into a box. Or, on a phone, tablet or keyboard: <strong>select</strong> a term (tap, or press Enter), then select a box.</li>
+    <li>Correct terms lock into place. Incorrect terms return to the bank with feedback, so you can try again.</li>
+  </ol>
+</section>
+
+<section class="card" aria-labelledby="bh">
+  <h2 id="bh">Term bank</h2>
+  <div id="bank" aria-label="Term bank"></div>
+</section>
+
+<div class="zones" id="zones"></div>
+
+<section class="card" id="fb" role="status" aria-live="polite">
+  <div class="head">Feedback</div>
+  <div id="fbtext">Place a term in a box and your feedback will appear here.</div>
+</section>
+
+<div class="card">
+  <div class="stat" id="prog">0 of 14 terms placed correctly</div>
+  <div class="bar" aria-hidden="true"><div id="barfill"></div></div>
+  <div class="stat" id="att">Attempts: 0</div>
+</div>
+
+<section class="card hidden" id="p2" aria-labelledby="p2h">
+  <h2 id="p2h">Part 2: Build your search string</h2>
+  <p>Use your sorted terms to complete the search. Each line is <strong>one concept</strong> joined to two related terms with <strong>OR</strong>. The lines are joined with <strong>AND</strong>.</p>
+  <p class="stat" style="margin:0 0 6px">Drag a chip into a slot, or select a chip and then a slot. Select a filled slot to remove its chip.</p>
+  <p class="stat" style="margin:6px 0 4px"><strong>Concepts</strong></p>
+  <div id="bank2c" class="bank2" aria-label="Concepts"></div>
+  <p class="stat" style="margin:8px 0 4px"><strong>Related terms</strong></p>
+  <div id="bank2t" class="bank2" aria-label="Related terms"></div>
+  <div id="search2" style="margin-top:12px"></div>
+  <div class="row"><button class="btn" type="button" id="chk2">Check my search</button><button class="btn alt hidden" type="button" id="reset">Start again</button></div>
+  <div class="fb hidden" id="gfb2" role="status" aria-live="polite"></div>
+</section>
+<div class="sr" id="announce" aria-live="assertive"></div>
+</div>
+
+<script>
+(function(){
+var CONCEPTS=[
+ {id:"moves",cls:"z1",role:"Concept 1 · What you are studying",name:"rhetorical moves"},
+ {id:"genre",cls:"z2",role:"Concept 2 · The genre",name:"recipe blog posts"},
+ {id:"community",cls:"z3",role:"Concept 3 · The discourse community",name:"home cooks"},
+ {id:"none",cls:"z4",role:"Set aside",name:"Not a good fit"}
+];
+var NAME={};CONCEPTS.forEach(function(c){NAME[c.id]=c.name;});
+
+var TERMS=[
+ {t:"move analysis",h:"moves",why:"Move analysis is a method researchers use to identify the purposeful stages (moves) of a text. It is a direct match, and a very useful term for finding genre studies."},
+ {t:"rhetorical strategies",h:"moves",why:"Strategies are the choices writers make to achieve a purpose, which is very close to what a move is. Authors often use these two phrases interchangeably, so searching both widens your results."},
+ {t:"food blogs",h:"genre",why:"Recipe blog posts are published on food blogs, so authors studying this genre may use this label instead. It describes the text type, not the people."},
+ {t:"online recipes",h:"genre",why:"Some studies call this genre online or digital recipes rather than blog posts. It names the same type of text."},
+ {t:"amateur cooks",h:"community",why:"\"Amateur\" is another way of saying someone cooks at home rather than professionally. It describes the people, so it matches the discourse community."},
+ {t:"cooking enthusiasts",h:"community",why:"This is a common way to describe people who cook as a hobby, which overlaps strongly with \"home cooks.\""},
+ {t:"restaurant reviews",h:"none",why:"Restaurant reviews are a different genre, written for a different purpose. Adding this term would bring in results that have nothing to do with recipe blog posts."},
+ {t:"professional chefs",h:"none",why:"Professional chefs are a different discourse community, with different training, norms and audiences. Your question is specifically about home cooks."},
+ {t:"communication",h:"none",why:"This is far too broad. A term this general returns thousands of unrelated results and does not describe any of your three concepts."}
+];
+document.getElementById("prog").textContent="0 of "+TERMS.length+" terms placed correctly";
+// (the visible total is kept in sync below)
+
+var state={ok:{},sel:null,attempts:0};
+var bank=document.getElementById("bank"),zonesEl=document.getElementById("zones");
+var fb=document.getElementById("fb"),fbtext=document.getElementById("fbtext");
+var order=TERMS.map(function(_,i){return i;});
+for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=order[i];order[i]=order[j];order[j]=x;}
+
+function findTerm(i){return TERMS[i];}
+
+function build(){
+  zonesEl.innerHTML="";
+  CONCEPTS.forEach(function(c){
+    var z=document.createElement("div");
+    z.className="zone "+c.cls;z.dataset.zone=c.id;z.tabIndex=0;z.setAttribute("role","button");
+    z.setAttribute("aria-label","Box: "+c.name+". Select a term first, then press Enter to place it here.");
+    z.innerHTML='<p class="role">'+c.role+'</p><p class="name">'+c.name+'</p><div class="placed" data-list="'+c.id+'"></div>';
+    z.addEventListener("click",function(){zoneAct(c.id);});
+    z.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();zoneAct(c.id);}});
+    z.addEventListener("dragover",function(e){e.preventDefault();z.classList.add("over");});
+    z.addEventListener("dragleave",function(){z.classList.remove("over");});
+    z.addEventListener("drop",function(e){
+      e.preventDefault();z.classList.remove("over");
+      var id=e.dataTransfer.getData("text/plain");
+      if(id!==""&&!isNaN(+id)){state.sel=+id;zoneAct(c.id);}
+    });
+    zonesEl.appendChild(z);
+  });
+}
+
+function render(){
+  bank.innerHTML="";
+  order.forEach(function(i){
+    if(state.ok[i])return;
+    var b=document.createElement("button");
+    b.type="button";b.className="chip"+(state.sel===i?" sel":"");b.textContent=TERMS[i].t;b.draggable=true;
+    b.dataset.i=i;b.setAttribute("aria-pressed",state.sel===i?"true":"false");
+    b.addEventListener("click",function(){state.sel=(state.sel===i?null:i);render();
+      if(state.sel!==null)say("Selected "+TERMS[i].t+". Now choose a box.");});
+    b.addEventListener("dragstart",function(e){e.dataTransfer.setData("text/plain",String(i));e.dataTransfer.effectAllowed="move";b.classList.add("dragging");});
+    b.addEventListener("dragend",function(){b.classList.remove("dragging");});
+    bank.appendChild(b);
+  });
+  document.querySelectorAll(".placed").forEach(function(p){p.innerHTML="";});
+  Object.keys(state.ok).forEach(function(k){
+    var s=document.createElement("span");s.className="tag";s.textContent="✓ "+TERMS[k].t;
+    document.querySelector('[data-list="'+TERMS[k].h+'"]').appendChild(s);
+  });
+  document.querySelectorAll(".zone").forEach(function(z){z.classList.toggle("armed",state.sel!==null);});
+  var n=Object.keys(state.ok).length;
+  document.getElementById("prog").textContent=n+" of "+TERMS.length+" terms placed correctly";
+  document.getElementById("barfill").style.width=(n/TERMS.length*100)+"%";
+  document.getElementById("att").textContent="Attempts: "+state.attempts;
+}
+
+function say(m){document.getElementById("announce").textContent=m;}
+
+function show(kind,head,msg){
+  fb.className="card "+kind;
+  fb.querySelector(".head").textContent=head;
+  fbtext.textContent=msg;
+}
+
+function zoneAct(zid){
+  if(state.sel===null){
+    show("","Select a term first","Drag a term from the bank, or select one and then choose a box.");
+    return;
+  }
+  var i=state.sel,t=TERMS[i];
+  state.attempts++;state.sel=null;
+  if(t.h===zid){
+    state.ok[i]=true;
+    var where=zid==="none"?"correctly set aside as not a good fit":"correctly matched to \u201C"+NAME[zid]+"\u201D";
+    show("good","\u2713 Correct","\u201C"+t.t+"\u201D is "+where+". "+t.why);
+    render();checkDone();
+  }else{
+    var msg;
+    if(t.h==="none"){
+      msg="\u201C"+t.t+"\u201D does not belong in \u201C"+NAME[zid]+"\u201D. It is not a good fit for any of your three concepts. "+t.why;
+    }else if(zid==="none"){
+      msg="\u201C"+t.t+"\u201D is actually useful. It is a related term for \u201C"+NAME[t.h]+"\u201D, so keep it in your search. "+t.why;
+    }else{
+      msg="\u201C"+t.t+"\u201D fits better with \u201C"+NAME[t.h]+"\u201D than with \u201C"+NAME[zid]+"\u201D. "+t.why;
+    }
+    show("bad","\u2717 Not quite",msg+" The term has been returned to the bank. Try again.");
+    render();
+    var chips=bank.querySelectorAll(".chip");
+    chips.forEach(function(c){if(+c.dataset.i===i){c.classList.add("shake");}});
+  }
+}
+
+function checkDone(){
+  if(Object.keys(state.ok).length<TERMS.length)return;
+  var d=document.getElementById("p2");d.classList.remove("hidden");
+  render2();d.scrollIntoView({behavior:"smooth",block:"nearest"});
+  say("All terms sorted. Part 2 unlocked.");
+}
+
+/* ---------- Part 2: search string ---------- */
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
+function q(t){return "\u201C"+t+"\u201D";}
+var CH={},cIds=[],tIds=[];
+CONCEPTS.slice(0,3).forEach(function(c){var id="c:"+c.id;CH[id]={id:id,kind:"c",c:c.id,text:c.name};cIds.push(id);});
+TERMS.forEach(function(t,i){if(t.h!=="none"){var id="t:"+i;CH[id]={id:id,kind:"t",c:t.h,text:t.t};tIds.push(id);}});
+var cOrder=shuf(cIds),tOrder=shuf(tIds),st2={slots:{},sel:null};
+
+function p2Eval(slots){
+  var lines=[],texts=[],pass=true;
+  for(var l=0;l<3;l++){
+    var ids=[slots["s"+l+"0"],slots["s"+l+"1"],slots["s"+l+"2"]],res=[],ok=true;
+    if(!ids[0]||!ids[1]||!ids[2]){res.push({s:"bad",m:"Fill every slot on this line."});ok=false;}
+    else{
+      var kw=CH[ids[0]],syn=[CH[ids[1]],CH[ids[2]]];
+      texts[l]=ids.map(function(id){return CH[id].text;}).join(" OR ");
+      if(kw.kind!=="c"){
+        res.push({s:"bad",m:q(kw.text)+" is a related term, not the main concept. Put a concept in the keyword slot and its related terms after OR."});ok=false;
+      }else{
+        var bad=false;
+        syn.forEach(function(x){
+          if(x.kind==="c"){bad=true;res.push({s:"bad",m:q(x.text)+" is a concept of its own and needs its own line. OR would treat it as a related term of "+q(kw.text)+"."});}
+          else if(x.c!==kw.c){bad=true;res.push({s:"bad",m:q(x.text)+" describes "+q(NAME[x.c])+", not "+q(kw.text)+". It belongs on the "+q(NAME[x.c])+" line."});}
+        });
+        if(bad){ok=false;res.push({s:"note",m:"Hint: OR means either term is enough, so an article about just one of these ideas would match. Each line should hold one concept and its own related terms."});}
+        else res.push({s:"ok",m:"One concept with its related terms, joined by OR."});
+      }
+    }
+    if(!ok)pass=false;
+    lines.push({checks:res,ok:ok});
+  }
+  return {lines:lines,pass:pass,texts:texts};
+}
+if(typeof window!=="undefined")window.__p2Eval=p2Eval;
+
+function render2(){
+  function chip(id){
+    var c=CH[id],b=document.createElement("button");
+    b.type="button";b.className="chip"+(c.kind==="c"?" concept":"")+(st2.sel===id?" sel":"");
+    b.textContent=c.text;b.draggable=true;b.setAttribute("aria-pressed",st2.sel===id?"true":"false");
+    b.addEventListener("click",function(){st2.sel=(st2.sel===id?null:id);render2();});
+    b.addEventListener("dragstart",function(e){e.dataTransfer.setData("text/plain",id);e.dataTransfer.effectAllowed="move";});
+    return b;
+  }
+  var used={};Object.keys(st2.slots).forEach(function(k){if(st2.slots[k])used[st2.slots[k]]=1;});
+  var bc=document.getElementById("bank2c"),bt=document.getElementById("bank2t");
+  bc.innerHTML="";bt.innerHTML="";
+  cOrder.forEach(function(id){if(!used[id])bc.appendChild(chip(id));});
+  tOrder.forEach(function(id){if(!used[id])bt.appendChild(chip(id));});
+  var host=document.getElementById("search2"),h="";
+  if(!host.dataset.built){
+    for(var l=0;l<3;l++){
+      if(l)h+='<div class="androw"><span class="and">AND</span></div>';
+      h+='<div class="line2"><p class="role">Line '+(l+1)+'</p><div class="slots">';
+      for(var k=0;k<3;k++){
+        if(k)h+='<span class="op">OR</span>';
+        h+='<div class="slot'+(k===0?" k":"")+'" role="button" tabindex="0" data-s="s'+l+k+'"></div>';
+      }
+      h+='</div><div class="fb hidden" id="fb2_'+l+'" role="status" aria-live="polite"></div></div>';
+    }
+    host.innerHTML=h;host.dataset.built="1";
+    host.querySelectorAll(".slot").forEach(function(el){
+      var sid=el.getAttribute("data-s");
+      el.addEventListener("click",function(){slotAct(sid);});
+      el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();slotAct(sid);}});
+      el.addEventListener("dragover",function(e){e.preventDefault();el.classList.add("over");});
+      el.addEventListener("dragleave",function(){el.classList.remove("over");});
+      el.addEventListener("drop",function(e){e.preventDefault();el.classList.remove("over");
+        var id=e.dataTransfer.getData("text/plain");
+        if(/^[ct]:/.test(id)&&CH[id]){st2.sel=id;slotAct(sid);}});
+    });
+  }
+  host.querySelectorAll(".slot").forEach(function(el){
+    var sid=el.getAttribute("data-s"),k=+sid.charAt(2),id=st2.slots[sid];
+    el.className="slot"+(k===0?" k":"")+(id?" full":"");
+    el.textContent=id?CH[id].text:(k===0?"Keyword "+(+sid.charAt(1)+1):"Synonym");
+    el.setAttribute("aria-label",(k===0?"Keyword":"Synonym")+" slot, line "+(+sid.charAt(1)+1)+(id?": "+CH[id].text+". Select to remove.":". Empty."));
+  });
+}
+function slotAct(sid){
+  if(st2.sel){st2.slots[sid]=st2.sel;st2.sel=null;}
+  else if(st2.slots[sid]){delete st2.slots[sid];}
+  render2();
+}
+function ul2(c){return "<ul>"+c.map(function(x){return '<li class="'+x.s+'">'+x.m+'</li>';}).join("")+"</ul>";}
+document.getElementById("chk2").addEventListener("click",function(){
+  var r=p2Eval(st2.slots);
+  r.lines.forEach(function(ln,i){
+    var el=document.getElementById("fb2_"+i);
+    el.className="fb "+(ln.ok?"good":"bad");
+    el.innerHTML='<div class="head">'+(ln.ok?"\u2713 Line "+(i+1)+" works":"Line "+(i+1)+": needs work")+"</div>"+ul2(ln.checks);
+  });
+  var g=document.getElementById("gfb2");
+  if(r.pass){
+    g.className="fb good";
+    g.innerHTML='<div class="head">\u2713 Well built</div>OR joins related terms on a line. AND joins the different concepts.<div class="full2">'+
+      r.texts.map(function(t,i){return '<span class="seg sg'+(i+1)+'">'+t+'</span>';}).join(' <strong>AND</strong> ')+'</div>';
+    document.getElementById("reset").classList.remove("hidden");
+    say("Search string complete.");
+  }else{g.className="fb hidden";g.innerHTML="";}
+});
+
+document.getElementById("reset").addEventListener("click",function(){
+  state={ok:{},sel:null,attempts:0};
+  for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=order[i];order[i]=order[j];order[j]=x;}
+  st2.slots={};st2.sel=null;cOrder=shuf(cIds);tOrder=shuf(tIds);
+  document.getElementById("p2").classList.add("hidden");
+  document.getElementById("gfb2").className="fb hidden";
+  document.getElementById("reset").classList.add("hidden");
+  document.querySelectorAll("#search2 .fb").forEach(function(e){e.className="fb hidden";e.innerHTML="";});
+  show("","Feedback","Place a term in a box and your feedback will appear here.");
+  render();window.scrollTo({top:0,behavior:"smooth"});
+});
+
+build();render();
+})();
+</script>
+</body>
+</html>
